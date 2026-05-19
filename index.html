@@ -1,32 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pong Game</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mustangs Soccer</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Pong Game</h1>
-        <div class="scoreboard">
-            <div class="score">
-                <span class="player-label">Player</span>
-                <span class="score-value" id="playerScore">0</span>
-            </div>
-            <div class="score">
-                <span class="player-label">Computer</span>
-                <span class="score-value" id="computerScore">0</span>
-            </div>
-        </div>
-        <canvas id="gameCanvas" width="800" height="400"></canvas>
-        <div class="controls">
-            <p><strong>Controls:</strong></p>
-            <p>Mouse Y Position or Arrow Keys (↑/↓) - Move Left Paddle</p>
-            <p>Computer plays automatically on the right side</p>
-            <button id="resetBtn">Reset Game</button>
-        </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">⚽</span>
+        <span class="logo-text">MUSTANGS</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#roster">Roster</a></li>
+        <li><a href="#scores">Scores</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#photos">Photos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </div>
-    <script src="game.js"></script>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">2025 Season</div>
+      <h1>Mustangs <span class="gold">Soccer</span></h1>
+      <p class="hero-tagline">Speed. Heart. Team.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">8</span><span class="stat-label">Wins</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">2</span><span class="stat-label">Losses</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">1</span><span class="stat-label">Draws</span></div>
+      </div>
+      <a href="#schedule" class="btn-primary">View Schedule</a>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section id="schedule" class="section">
+    <div class="container">
+      <h2 class="section-title">Upcoming <span class="gold">Schedule</span></h2>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Opponent</th>
+              <th>Location</th>
+              <th>Time</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>May 10, 2025</td>
+              <td>Thunder FC</td>
+              <td>Riverside Park Field 2</td>
+              <td>10:00 AM</td>
+              <td><span class="badge badge-home">Home</span></td>
+            </tr>
+            <tr>
+              <td>May 17, 2025</td>
+              <td>Blue Hawks</td>
+              <td>Eastside Athletic Complex</td>
+              <td>9:00 AM</td>
+              <td><span class="badge badge-away">Away</span></td>
+            </tr>
+            <tr>
+              <td>May 24, 2025</td>
+              <td>Red Lions</td>
+              <td>Riverside Park Field 1</td>
+              <td>11:00 AM</td>
+              <td><span class="badge badge-home">Home</span></td>
+            </tr>
+            <tr>
+              <td>Jun 7, 2025</td>
+              <td>Strikers United</td>
+              <td>Central Sports Park</td>
+              <td>10:30 AM</td>
+              <td><span class="badge badge-away">Away</span></td>
+            </tr>
+            <tr>
+              <td>Jun 14, 2025</td>
+              <td>Green Eagles</td>
+              <td>Riverside Park Field 2</td>
+              <td>9:00 AM</td>
+              <td><span class="badge badge-home">Home</span></td>
+            </tr>
+            <tr class="row-highlight">
+              <td>Jun 21, 2025</td>
+              <td>Season Championship</td>
+              <td>City Stadium</td>
+              <td>TBD</td>
+              <td><span class="badge badge-tournament">Tournament</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roster -->
+  <section id="roster" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Team <span class="gold">Roster</span></h2>
+      <div class="roster-grid">
+        <div class="player-card"><div class="player-number">1</div><div class="player-info"><div class="player-name">Alex Rivera</div><div class="player-pos">Goalkeeper</div></div></div>
+        <div class="player-card"><div class="player-number">3</div><div class="player-info"><div class="player-name">Marcus Johnson</div><div class="player-pos">Defender</div></div></div>
+        <div class="player-card"><div class="player-number">5</div><div class="player-info"><div class="player-name">Tyler Smith</div><div class="player-pos">Defender</div></div></div>
+        <div class="player-card"><div class="player-number">7</div><div class="player-info"><div class="player-name">Jordan Lee</div><div class="player-pos">Midfielder</div></div></div>
+        <div class="player-card"><div class="player-number">8</div><div class="player-info"><div class="player-name">Noah Williams</div><div class="player-pos">Midfielder</div></div></div>
+        <div class="player-card"><div class="player-number">10</div><div class="player-info"><div class="player-name">Ethan Davis</div><div class="player-pos captain">Midfielder · Captain</div></div></div>
+        <div class="player-card"><div class="player-number">11</div><div class="player-info"><div class="player-name">Liam Garcia</div><div class="player-pos">Forward</div></div></div>
+        <div class="player-card"><div class="player-number">14</div><div class="player-info"><div class="player-name">Owen Martinez</div><div class="player-pos">Forward</div></div></div>
+        <div class="player-card"><div class="player-number">17</div><div class="player-info"><div class="player-name">Caleb Thompson</div><div class="player-pos">Defender</div></div></div>
+        <div class="player-card"><div class="player-number">9</div><div class="player-info"><div class="player-name">Mason Brown</div><div class="player-pos">Forward</div></div></div>
+        <div class="player-card"><div class="player-number">4</div><div class="player-info"><div class="player-name">Aiden Wilson</div><div class="player-pos">Defender</div></div></div>
+        <div class="player-card"><div class="player-number">6</div><div class="player-info"><div class="player-name">Lucas Harris</div><div class="player-pos">Midfielder</div></div></div>
+      </div>
+      <div class="coaching-staff">
+        <h3>Coaching Staff</h3>
+        <div class="staff-list">
+          <div class="staff-item"><span class="staff-role">Head Coach</span><span class="staff-name">Coach Mike Reynolds</span></div>
+          <div class="staff-item"><span class="staff-role">Assistant Coach</span><span class="staff-name">Coach Sarah Kim</span></div>
+          <div class="staff-item"><span class="staff-role">Team Manager</span><span class="staff-name">Chris Nguyen</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scores -->
+  <section id="scores" class="section">
+    <div class="container">
+      <h2 class="section-title">Recent <span class="gold">Results</span></h2>
+      <div class="scores-grid">
+        <div class="score-card win"><div class="score-date">May 3, 2025</div><div class="score-matchup"><span class="team-name">Mustangs</span><span class="score-result">3 – 1</span><span class="team-name opp">Storm FC</span></div><div class="score-outcome win-label">Win</div></div>
+        <div class="score-card win"><div class="score-date">Apr 26, 2025</div><div class="score-matchup"><span class="team-name">Mustangs</span><span class="score-result">2 – 0</span><span class="team-name opp">Wolves SC</span></div><div class="score-outcome win-label">Win</div></div>
+        <div class="score-card draw"><div class="score-date">Apr 19, 2025</div><div class="score-matchup"><span class="team-name">Mustangs</span><span class="score-result">1 – 1</span><span class="team-name opp">Blue Hawks</span></div><div class="score-outcome draw-label">Draw</div></div>
+        <div class="score-card win"><div class="score-date">Apr 12, 2025</div><div class="score-matchup"><span class="team-name">Mustangs</span><span class="score-result">4 – 2</span><span class="team-name opp">Red Lions</span></div><div class="score-outcome win-label">Win</div></div>
+        <div class="score-card loss"><div class="score-date">Apr 5, 2025</div><div class="score-matchup"><span class="team-name">Mustangs</span><span class="score-result">0 – 2</span><span class="team-name opp">Thunder FC</span></div><div class="score-outcome loss-label">Loss</div></div>
+        <div class="score-card win"><div class="score-date">Mar 29, 2025</div><div class="score-matchup"><span class="team-name">Mustangs</span><span class="score-result">5 – 1</span><span class="team-name opp">Green Eagles</span></div><div class="score-outcome win-label">Win</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Team <span class="gold">News</span></h2>
+      <div class="news-grid">
+        <article class="news-card featured"><div class="news-label">Latest</div><h3>Mustangs Clinch Playoff Spot!</h3><p class="news-date">May 3, 2025</p><p>After a convincing 3–1 victory over Storm FC, the Mustangs have officially secured a spot in the upcoming playoff bracket.</p></article>
+        <article class="news-card"><h3>Ethan Named Player of the Month</h3><p class="news-date">April 30, 2025</p><p>Midfielder and captain Ethan Davis has been recognized as the league's Player of the Month for April, recording 4 goals and 3 assists.</p></article>
+        <article class="news-card"><h3>Spring Training Kicks Off</h3><p class="news-date">March 15, 2025</p><p>The Mustangs began spring training with a focus on teamwork drills and set pieces. Coach Reynolds is optimistic heading into the new season.</p></article>
+        <article class="news-card"><h3>Welcome New Players!</h3><p class="news-date">March 1, 2025</p><p>The Mustangs are thrilled to welcome three new players to the squad this season. They've already made a great impression in practice.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photos -->
+  <section id="photos" class="section">
+    <div class="container">
+      <h2 class="section-title">Photo <span class="gold">Gallery</span></h2>
+      <p class="section-subtitle">Highlights from the 2025 season</p>
+      <div class="photo-grid">
+        <div class="photo-item photo-large"><div class="photo-placeholder"><span class="photo-icon">📸</span><span>Game Day · May 3</span></div></div>
+        <div class="photo-item"><div class="photo-placeholder"><span class="photo-icon">⚽</span><span>Training</span></div></div>
+        <div class="photo-item"><div class="photo-placeholder"><span class="photo-icon">🏆</span><span>Team Trophy</span></div></div>
+        <div class="photo-item"><div class="photo-placeholder"><span class="photo-icon">🎉</span><span>Celebration</span></div></div>
+        <div class="photo-item"><div class="photo-placeholder"><span class="photo-icon">⚽</span><span>Pre-Game</span></div></div>
+        <div class="photo-item photo-large"><div class="photo-placeholder"><span class="photo-icon">📸</span><span>Team Photo · 2025</span></div></div>
+      </div>
+      <p class="photo-note">Want to add real photos? Replace the placeholders in <code>index.html</code> with <code>&lt;img&gt;</code> tags.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Contact <span class="gold">Us</span></h2>
+      <div class="contact-layout">
+        <div class="contact-info">
+          <div class="contact-item"><span class="contact-icon">📧</span><div><strong>Email</strong><p>mustangssoccer@example.com</p></div></div>
+          <div class="contact-item"><span class="contact-icon">📍</span><div><strong>Home Field</strong><p>Riverside Park Field 2<br>123 Riverside Drive</p></div></div>
+          <div class="contact-item"><span class="contact-icon">📅</span><div><strong>Practice Schedule</strong><p>Tuesdays &amp; Thursdays · 5:00 PM<br>Saturdays · 8:00 AM</p></div></div>
+          <div class="contact-item"><span class="contact-icon">👤</span><div><strong>Team Manager</strong><p>Chris Nguyen<br>(555) 123-4567</p></div></div>
+        </div>
+        <form class="contact-form" onsubmit="handleFormSubmit(event)">
+          <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" placeholder="Full name" required></div>
+          <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="you@example.com" required></div>
+          <div class="form-group"><label for="subject">Subject</label><select id="subject"><option value="">Select a topic</option><option>Game Schedule Question</option><option>Joining the Team</option><option>Volunteering</option><option>Sponsorship</option><option>Other</option></select></div>
+          <div class="form-group"><label for="message">Message</label><textarea id="message" rows="4" placeholder="Write your message here..." required></textarea></div>
+          <button type="submit" class="btn-primary">Send Message</button>
+          <div id="formSuccess" class="form-success" style="display:none">Thanks! We'll get back to you soon. 🐎</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand"><span class="logo-icon">⚽</span><span class="logo-text">MUSTANGS</span></div>
+        <p class="footer-tagline">Speed. Heart. Team. &nbsp;·&nbsp; 2025 Season</p>
+        <p class="footer-copy">&copy; 2025 Mustangs Soccer. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.getAttribute('id'); });
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      document.getElementById('formSuccess').style.display = 'block';
+      e.target.reset();
+      setTimeout(() => { document.getElementById('formSuccess').style.display = 'none'; }, 5000);
+    }
+  </script>
 </body>
 </html>
